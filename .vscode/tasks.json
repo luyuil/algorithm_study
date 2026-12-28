@@ -7,9 +7,9 @@
             "args": [
                 "-fdiagnostics-color=always",
                 "-g",
-                "${file}",
+                "${fileDirname}\\*.c",
                 "-o",
-                "${fileDirname}\\lwq.exe"
+                "${fileDirname}\\algorithm.exe"
             ],
             "options": {
                 "cwd": "${fileDirname}"
