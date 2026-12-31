@@ -1,35 +1,16 @@
 // 单链表和双链表以及部分操作
-// 单链表就是SLinkedList 双链表是DLinkedList
+// 单链表就是ListNode 双链表是DoublyListNode
 #include "headfile.h"
 
-// 创建链表头节点
-SLinkedList* create_singlelink(void){
-    SLinkedList* list = (SLinkedList*)malloc(sizeof(SLinkedList));
-    if(list == NULL){
-        fprintf(stderr, "Out of memory\n");
-        exit(1);
-    }
-
-    list->head = NULL;
-    list->size = 0;
-
-    return list;
-}
-
 // 销毁链表
-void distroy_link(SLinkedList* list){
-    if(list == NULL){
-        return;
-    }
-
-    ListNode* cur = list->head;
+ListNode* destroy_link(ListNode* head){
+    ListNode* cur = head;
     while(cur != NULL){
         ListNode* next = cur->next;
         free(cur);
         cur = next;
     }
-
-    free(list);
+    return NULL;
 }
 
 // 数组转换链表
@@ -96,6 +77,10 @@ ListNode* add_in_index(ListNode* head, int val, int index){
 
 // 删除头指针
 ListNode* remove_in_head(ListNode* head){
+    if(head == NULL){
+        return NULL;
+    }
+
     ListNode* temp = head;
     head = temp->next;
     free(temp);
@@ -104,6 +89,14 @@ ListNode* remove_in_head(ListNode* head){
 
 // 删除尾指针
 ListNode* remove_in_tail(ListNode* head){
+    if(head == NULL){
+        return NULL;
+    }
+    if(head->next == NULL){
+        free(head);
+        return NULL;
+    }
+
     ListNode* p = head;
     while(p->next->next != NULL){
         p = p->next;
@@ -117,6 +110,15 @@ ListNode* remove_in_tail(ListNode* head){
 
 // 删除第index个节点
 ListNode* remove_in_index(ListNode* head, int index){
+    if(head == NULL || index < 1){
+        fprintf(stderr, "Invalid index\n");
+        exit(1);
+    }
+
+    if(index == 1){
+        return remove_in_head(head);
+    }
+
     ListNode* p = head;
     for(int i = 1; i < index-1; i ++){
         p = p->next;
