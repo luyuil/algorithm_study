@@ -2,15 +2,16 @@
 
 int main()
 {
-    int cap;
-    printf("Enter the capacity of the array: ");
-    scanf("%d", &cap);
+    int array[] = {1,2,3,4,5,6};
+    struct ListNode* head = array_to_list(array, 6);
 
-    MyArrayList* arr = create_array(cap);
-    printf("Array created with capacity: %d\n", arr->cap);
+    head = add_in_head(head, 0);
+    head = add_in_tail(head, 7);
+    head = add_in_index(head, 101, 4);
+    head = remove_in_tail(head);
 
-    
+    // 遍历链表
+    print_list(head);
 
-    destroy_array(arr);
     return 0;
 }
